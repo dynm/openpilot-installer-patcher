@@ -1,0 +1,56 @@
+# Cloudflare Worker configuration for openpilot installer patcher
+#
+# See: https://developers.cloudflare.com/workers/
+
+name = "openpilot-installer-patcher"
+main = "worker.js"
+compatibility_date = "2024-01-01"
+
+# ============================================================================
+# Deployment Options
+# ============================================================================
+
+# Option 1: Use Worker subdomain (automatic)
+# Deploy with: wrangler deploy
+# URL will be: https://openpilot-installer-patcher.your-subdomain.workers.dev
+
+# Option 2: Use custom domain (recommended for production)
+# 1. Add your domain to Cloudflare
+# 2. Uncomment and configure routes below:
+routes = [
+  { pattern = "install.pico-flexray.xyz/*", zone_name = "pico-flexray.xyz" }
+]
+
+# ============================================================================
+# Environment Variables (Optional)
+# ============================================================================
+#
+# You can use env vars instead of hardcoding in worker.js:
+#
+# [vars]
+# GIT_URL = "https://github.com/yourname/openpilot.git"
+# BRANCH = "your-branch"
+# TARGET_HOST = "openpilot.comma.ai"
+# URL_PREFIX = "https://github.com/commaai/openpilot.git?"
+#
+# Then in worker.js:
+# const CONFIG = {
+#   GIT_URL: env.GIT_URL || 'fallback-value',
+#   ...
+# };
+
+# ============================================================================
+# Limits (Free Plan)
+# ============================================================================
+# - 100,000 requests/day
+# - 10ms CPU time per request
+# - 128 MB memory per request
+# - 1 MB request/response size
+#
+# For larger files, consider Workers Unbound (paid)
+
+# ============================================================================
+# Logging
+# ============================================================================
+# View logs with: wrangler tail
+# Or in Cloudflare Dashboard: Workers & Pages > Your Worker > Logs

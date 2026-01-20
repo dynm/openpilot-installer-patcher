@@ -1,0 +1,25 @@
+{
+  "name": "openpilot-installer-patcher",
+  "version": "1.0.0",
+  "description": "Cloudflare Worker to patch openpilot installer binary on-the-fly",
+  "main": "worker.js",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev",
+    "tail": "wrangler tail",
+    "login": "wrangler login",
+    "test": "node test.js"
+  },
+  "keywords": [
+    "openpilot",
+    "cloudflare",
+    "worker",
+    "proxy",
+    "binary-patch"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "wrangler": "^3.0.0"
+  }
+}
